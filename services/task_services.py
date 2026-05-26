@@ -43,7 +43,8 @@ class TaskServices:
     # use essa doc como exemplo para fazer a criação no banco(https://fastapi.tiangolo.com/tutorial/sql-databases/#create-a-hero) 
     @staticmethod
     async def create_task(session: Session, task: TaskCreate)-> Task:
-        new_task = Task(**task.model_dump(mode="json")) 
+        task.status = task.status.lower()
+        new_task = Task(**task.model_dump(mode="json"))
         session.add(new_task)
         session.commit()
         session.refresh(new_task)
